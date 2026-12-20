@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GAMELUCKY7 — 기다리는 1분, 초간단 미니게임 허브</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="설치 없이 10초 만에 즐기는 초간단 웹 미니게임 허브 GAMELUCKY7. 0.01초 반응속도, 10초 순발력 암산, 순간 기억력 테스트로 기록에 도전하세요." />
+  <meta name="keywords" content="GAMELUCKY7, 미니게임, 웹게임, 반응속도 테스트, 순발력 게임, 기억력 테스트, 1분 게임" />
+  <link rel="canonical" href="https://gamelucky7.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GAMELUCKY7" />
+  <meta property="og:title" content="GAMELUCKY7 — 기다리는 1분, 심심할 틈 없이" />
+  <meta property="og:description" content="반응속도, 10초 암산, 순간 기억력! 설치 없이 바로 플레이하는 초간단 미니게임 허브." />
+  <meta property="og:url" content="https://gamelucky7.com/" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>" />
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    /* ============================================================
+       Design Tokens (Light: Soft Off-White / Dark: Soft Slate)
+       ============================================================ */
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F4F6;
+      --surface-hover: #E8ECEF;
+      --text-primary: #191F28;
+      --text-secondary: #4E5968;
+      --text-muted: #8B95A1;
+      --accent: #3182F6;
+      --accent-hover: #1B64DA;
+      --accent-soft: rgba(49, 130, 246, 0.1);
+      --success: #00B074;
+      --success-soft: rgba(0, 176, 116, 0.12);
+      --danger: #F04452;
+      --danger-soft: rgba(240, 68, 82, 0.12);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --border: rgba(25, 31, 40, 0.07);
+      --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.05);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #12151C;
+      --surface: #1B202B;
+      --surface-subtle: #252B38;
+      --surface-hover: #2E3545;
+      --text-primary: #F2F4F6;
+      --text-secondary: #B0B8C1;
+      --text-muted: #6B7684;
+      --accent: #4593FC;
+      --accent-hover: #3182F6;
+      --accent-soft: rgba(69, 147, 252, 0.16);
+      --success: #1ED495;
+      --success-soft: rgba(30, 212, 149, 0.16);
+      --danger: #FF5A67;
+      --danger-soft: rgba(255, 90, 103, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 10px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      transition: background-color 180ms var(--ease);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #6366F1);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.25);
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 140ms var(--ease), background-color 150ms;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* ============================================================
+       Hub View
+       ============================================================ */
+    .hub-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 20px 32px;
+      gap: 16px;
+      animation: fadeSlide 180ms var(--ease);
+    }
+
+    .hero-block {
+      padding: 4px 2px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    /* Daily Challenge Card */
+    .challenge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 150ms var(--ease), border-color 150ms;
+    }
+
+    .challenge-card:hover {
+      border-color: var(--accent);
+    }
+
+    .challenge-card:active {
+      transform: scale(0.985);
+    }
+
+    .challenge-card.cleared {
+      border-color: var(--success);
+      background: linear-gradient(135deg, var(--surface), var(--success-soft));
+    }
+
+    .challenge-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .challenge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .challenge-card.cleared .challenge-badge {
+      color: var(--success);
+    }
+
+    .challenge-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .challenge-reward {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .challenge-card.cleared .challenge-reward {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Section Header */
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Game Grid */
+    .game-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 150ms var(--ease), border-color 150ms;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .game-card:hover {
+      border-color: var(--accent);
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .game-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .game-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .game-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .meta-tag.best {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .play-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Cross-link Banner to 1초 결정 */
+    .cross-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      transition: transform 150ms var(--ease), border-color 150ms;
+    }
+
+    .cross-link:hover {
+      border-color: var(--accent);
+    }
+
+    .cross-link:active {
+      transform: scale(0.985);
+    }
+
+    .cross-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cross-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .cross-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .cross-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Ad-Ready Clean Footer */
+    .ad-slot {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      opacity: 0.85;
+    }
+
+    .footer {
+      margin-top: 4px;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       Full-Focus Game View
+       ============================================================ */
+    .game-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 20px 28px;
+      animation: fadeSlide 180ms var(--ease);
+    }
+
+    .game-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+
+    .game-top-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .game-top-stat {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stage-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Reaction Game Surface */
+    .reaction-pad {
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease), transform 100ms;
+      color: #fff;
+    }
+
+    .reaction-pad.idle {
+      background: var(--accent);
+    }
+
+    .reaction-pad.waiting {
+      background: #E53945;
+    }
+
+    .reaction-pad.go {
+      background: #00B074;
+    }
+
+    .reaction-pad.early {
+      background: #F59E0B;
+    }
+
+    .reaction-pad.round-done {
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+    }
+
+    .reaction-big {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .reaction-sub {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* Speed Math Game */
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 80ms linear, background-color 150ms;
+    }
+
+    .math-equation {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 24px 0 36px;
+    }
+
+    .math-choices {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .choice-btn {
+      height: 76px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 28px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 100ms var(--ease), background-color 120ms, border-color 120ms;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.95);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Memory Flash Game */
+    .memory-display {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+      word-break: break-all;
+    }
+
+    .memory-input-box {
+      width: 100%;
+      min-height: 58px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      margin-bottom: 18px;
+      color: var(--accent);
+    }
+
+    .keypad {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 90ms var(--ease), background-color 120ms;
+    }
+
+    .key-btn:active {
+      transform: scale(0.94);
+      background: var(--surface-hover);
+    }
+
+    .key-btn.action {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       Result Card (Shared across all 3 games)
+       ============================================================ */
+    .result-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlide 180ms var(--ease);
+    }
+
+    .new-record-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .tier-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .result-score {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .result-percentile {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .result-stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .result-actions {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 4;
+      height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      flex: 6;
+      height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       Modal & Toast & Confetti
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlide 180ms var(--ease);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: all 180ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Persistent Header -->
+    <header class="header">
+      <div class="logo-wrap" onclick="goHub()">
+        <div class="logo-mark">G7</div>
+        <div class="logo-text">GAMELUCKY7</div>
+      </div>
+      <div class="header-right">
+        <div class="points-pill" title="누적 포인트">
+          <span>💎</span>
+          <span id="pointsVal">0 P</span>
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="다크모드 전환">🌙</button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         VIEW 1: MAIN HUB
+         ========================================== -->
+    <main id="hubView" class="hub-view">
+      <section class="hero-block">
+        <div class="hero-eyebrow">A LITTLE GAME · A BETTER MOMENT</div>
+        <h1 class="hero-title">기다리는 1분, 심심할 틈 없이</h1>
+      </section>
+
+      <!-- Daily Challenge Card -->
+      <section id="challengeCard" class="challenge-card" onclick="openGame('reaction')">
+        <div class="challenge-left">
+          <div class="challenge-badge" id="challengeBadge">🔥 오늘의 도전</div>
+          <div class="challenge-title">반응속도 평균 250ms 이하 달성하기</div>
+        </div>
+        <div class="challenge-reward" id="challengeReward">+100 P</div>
+      </section>
+
+      <div class="section-label">
+        <span>바로 플레이 (10초~1분 컷)</span>
+        <span>설치 없음 · 무료</span>
+      </div>
+
+      <!-- 3 Mini-Games Grid -->
+      <section class="game-list">
+        <!-- Game 1: Reaction Speed -->
+        <button class="game-card" onclick="openGame('reaction')">
+          <div class="game-icon">⚡</div>
+          <div class="game-info">
+            <div class="game-title">0.01초 반응속도</div>
+            <div class="game-desc">화면이 초록색으로 바뀌는 순간 터치! 3라운드 평균 기록 측정</div>
+            <div class="game-meta-row">
+              <span class="meta-tag">약 15초</span>
+              <span class="meta-tag best" id="bestReactionTag">최고 기록: 없음</span>
+            </div>
+          </div>
+          <div class="play-arrow">→</div>
+        </button>
+
+        <!-- Game 2: 10s Speed Math -->
+        <button class="game-card" onclick="openGame('math')">
+          <div class="game-icon">🧠</div>
+          <div class="game-info">
+            <div class="game-title">10초 순발력 암산</div>
+            <div class="game-desc">제한시간 10초! 맞히면 시간이 늘어나는 초고속 2지선다 암산</div>
+            <div class="game-meta-row">
+              <span class="meta-tag">약 30초</span>
+              <span class="meta-tag best" id="bestMathTag">최고 기록: 0점</span>
+            </div>
+          </div>
+          <div class="play-arrow">→</div>
+        </button>
+
+        <!-- Game 3: Memory Flash -->
+        <button class="game-card" onclick="openGame('memory')">
+          <div class="game-icon">🔢</div>
+          <div class="game-info">
+            <div class="game-title">순간 기억력</div>
+            <div class="game-desc">1.5초 동안 스쳐 지나가는 숫자를 기억해 정확히 입력하세요</div>
+            <div class="game-meta-row">
+              <span class="meta-tag">약 1분</span>
+              <span class="meta-tag best" id="bestMemoryTag">최고 기록: 0자리</span>
+            </div>
+          </div>
+          <div class="play-arrow">→</div>
+        </button>
+      </section>
+
+      <!-- Cross-link Banner to 1초 결정 -->
+      <a class="cross-link" href="https://decide.gamelucky7.com/?ref=main_hub" target="_blank" rel="noopener noreferrer">
+        <div class="cross-left">
+          <div class="cross-icon">⚡</div>
+          <div>
+            <div class="cross-title">고민될 땐 1초 만에 끝내세요</div>
+            <div class="cross-sub">1초 결정 바로가기 →</div>
+          </div>
+        </div>
+        <span style="font-weight:800; color:var(--accent);">↗</span>
+      </a>
+
+      <!-- Optional AdSense Ready Banner Area -->
+      <div class="ad-slot" aria-label="광고 영역">
+        AD SPACE · GAMELUCKY7 (향후 애드센스 배너 배치 영역)
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-links">
+          <button class="footer-link" onclick="openInfoModal('about')">서비스 소개</button>
+          <button class="footer-link" onclick="openInfoModal('privacy')">개인정보처리방침</button>
+        </div>
+        <div>© 2026 GAMELUCKY7. All rights reserved.</div>
+      </footer>
+    </main>
+
+    <!-- ==========================================
+         VIEW 2: FULL-FOCUS GAME VIEW
+         ========================================== -->
+    <section id="gameView" class="game-view hidden">
+      <div class="game-topbar">
+        <button class="back-btn" onclick="goHub()">← 허브로</button>
+        <div class="game-top-title" id="gameTopTitle">게임</div>
+        <div class="game-top-stat" id="gameTopStat">준비</div>
+      </div>
+
+      <div class="stage-card" id="stageCard">
+        <!-- Dynamic game content injected here -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Info Modal (About / Privacy Policy) -->
+  <div id="infoModal" class="modal-backdrop hidden" onclick="closeInfoModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title" id="infoModalTitle">안내</div>
+        <button class="icon-btn" onclick="closeInfoModal()">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. Storage & App State
+       ============================================================ */
+    const STORE_KEY = 'gamelucky7_hub_v1';
+    const TODAY_STR = new Date().toISOString().slice(0, 10);
+
+    let store = {
+      points: 0,
+      bestReaction: null, // lower is better (ms)
+      bestMath: 0,        // higher is better (score)
+      bestMemory: 0,      // higher is better (digits)
+      dailyClearedDate: null
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) store = { ...store, ...JSON.parse(raw) };
+      } catch (e) {}
+      syncHubUI();
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      } catch (e) {}
+      syncHubUI();
+    }
+
+    function isDailyCleared() {
+      return store.dailyClearedDate === TODAY_STR;
+    }
+
+    function syncHubUI() {
+      document.getElementById('pointsVal').textContent = `${store.points.toLocaleString()} P`;
+      document.getElementById('bestReactionTag').textContent =
+        store.bestReaction ? `최고 기록: ${store.bestReaction}ms` : '최고 기록: 없음';
+      document.getElementById('bestMathTag').textContent = `최고 기록: ${store.bestMath}점`;
+      document.getElementById('bestMemoryTag').textContent = `최고 기록: ${store.bestMemory}자리`;
+
+      const card = document.getElementById('challengeCard');
+      const badge = document.getElementById('challengeBadge');
+      const reward = document.getElementById('challengeReward');
+      if (isDailyCleared()) {
+        card.classList.add('cleared');
+        badge.textContent = '✅ 오늘의 도전 완료';
+        reward.textContent = '보상 획득';
+      } else {
+        card.classList.remove('cleared');
+        badge.textContent = '🔥 오늘의 도전';
+        reward.textContent = '+100 P';
+      }
+    }
+
+    /* ============================================================
+       2. Theme, Toast, Clipboard, Confetti
+       ============================================================ */
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('gamelucky7_theme', theme); } catch (e) {}
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('결과가 클립보드에 복사되었습니다! 📋');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#3182F6', '#00B074', '#F59E0B', '#F04452', '#8B5CF6'];
+      const particles = Array.from({ length: 50 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -12 - 3,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42;
+          p.life -= 0.02;
+          if (p.life > 0) {
+            alive = true;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+          }
+        });
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       3. Navigation & Active Timers Cleanup
+       ============================================================ */
+    let activeGame = null;
+    let activeTimers = [];
+    let activeIntervals = [];
+
+    function clearAllGameTimers() {
+      activeTimers.forEach(id => clearTimeout(id));
+      activeIntervals.forEach(id => clearInterval(id));
+      activeTimers = [];
+      activeIntervals = [];
+    }
+
+    function goHub() {
+      clearAllGameTimers();
+      activeGame = null;
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('hubView').classList.remove('hidden');
+      syncHubUI();
+    }
+
+    function openGame(type) {
+      clearAllGameTimers();
+      activeGame = type;
+      document.getElementById('hubView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+
+      if (type === 'reaction') initReactionGame();
+      else if (type === 'math') initMathGame();
+      else if (type === 'memory') initMemoryGame();
+    }
+
+    /* ============================================================
+       4. Shared Result Screen Renderer
+       ============================================================ */
+    function renderResult({ gameType, scoreText, bestText, isNewRecord, tier, percentile, pointsEarned, dailyJustCleared, shareText }) {
+      clearAllGameTimers();
+      document.getElementById('gameTopStat').textContent = '완료';
+
+      if (isNewRecord || dailyJustCleared) fireConfetti();
+
+      const stage = document.getElementById('stageCard');
+      stage.innerHTML = `
+        <div class="result-wrap">
+          ${isNewRecord ? '<div class="new-record-badge">🏆 NEW RECORD!</div>' : ''}
+          ${dailyJustCleared ? '<div class="new-record-badge" style="background:var(--success-soft);color:var(--success);">🎉 오늘의 도전 클리어 (+100 P)</div>' : ''}
+          <div class="tier-badge">${tier}</div>
+          <div class="result-score">${scoreText}</div>
+          <div class="result-percentile">${percentile}</div>
+          <div class="result-stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">내 최고 기록</div>
+              <div class="stat-val">${bestText}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">획득 포인트</div>
+              <div class="stat-val" style="color:var(--accent);">+${pointsEarned} P</div>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="btn-secondary" id="resShareBtn">결과 공유</button>
+            <button class="btn-primary" id="resRetryBtn">다시 하기</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('resShareBtn').addEventListener('click', () => copyText(shareText));
+      document.getElementById('resRetryBtn').addEventListener('click', () => openGame(gameType));
+    }
+
+    /* ============================================================
+       5. GAME 1: 0.01초 반응속도 (3-Round Average)
+       ============================================================ */
+    function initReactionGame() {
+      document.getElementById('gameTopTitle').textContent = '⚡ 0.01초 반응속도';
+      document.getElementById('gameTopStat').textContent = '1 / 3 라운드';
+
+      let round = 0;
+      let records = [];
+      let phase = 'idle'; // idle | waiting | go | early | round-done
+      let startTime = 0;
+
+      const stage = document.getElementById('stageCard');
+      stage.innerHTML = `
+        <div id="reactPad" class="reaction-pad idle">
+          <div class="reaction-big" id="reactBig">탭해서 시작</div>
+          <div class="reaction-sub" id="reactSub">초록색으로 바뀌는 순간 바로 터치하세요!</div>
+        </div>
+      `;
+
+      const pad = document.getElementById('reactPad');
+      const big = document.getElementById('reactBig');
+      const sub = document.getElementById('reactSub');
+
+      function startRound() {
+        clearAllGameTimers();
+        phase = 'waiting';
+        document.getElementById('gameTopStat').textContent = `${round + 1} / 3 라운드`;
+        pad.className = 'reaction-pad waiting';
+        big.textContent = '기다리세요...';
+        sub.textContent = '초록색이 될 때까지 참으세요';
+
+        const delay = 1400 + Math.random() * 2400;
+        const tid = setTimeout(() => {
+          phase = 'go';
+          startTime = performance.now();
+          pad.className = 'reaction-pad go';
+          big.textContent = '지금 터치!';
+          sub.textContent = '최대한 빠르게!';
+        }, delay);
+        activeTimers.push(tid);
+      }
+
+      pad.addEventListener('pointerdown', () => {
+        if (phase === 'idle' || phase === 'early' || phase === 'round-done') {
+          startRound();
+          return;
+        }
+        if (phase === 'waiting') {
+          clearAllGameTimers();
+          phase = 'early';
+          pad.className = 'reaction-pad early';
+          big.textContent = '너무 빨랐어요!';
+          sub.textContent = '초록색을 보고 눌러주세요. 탭해서 다시 시도';
+          return;
+        }
+        if (phase === 'go') {
+          const ms = Math.round(performance.now() - startTime);
+          records.push(ms);
+          round++;
+
+          if (round < 3) {
+            phase = 'round-done';
+            pad.className = 'reaction-pad round-done';
+            big.textContent = `${ms}ms`;
+            sub.textContent = `좋아요! 탭해서 ${round + 1}라운드 시작`;
+          } else {
+            const avg = Math.round(records.reduce((a, b) => a + b, 0) / records.length);
+            const isNew = !store.bestReaction || avg < store.bestReaction;
+            if (isNew) store.bestReaction = avg;
+
+            let earned = 20;
+            let dailyJustCleared = false;
+            if (!isDailyCleared() && avg <= 250) {
+              store.dailyClearedDate = TODAY_STR;
+              earned += 100;
+              dailyJustCleared = true;
+            }
+            store.points += earned;
+            saveStore();
+
+            let tier = 'C', pct = '상위 75% · 조금 더 집중해 보세요!';
+            if (avg <= 190) { tier = 'S+'; pct = '상위 1% · 프로게이머급 반사신경!'; }
+            else if (avg <= 225) { tier = 'S'; pct = '상위 5% · 번개 같은 손가락!'; }
+            else if (avg <= 260) { tier = 'A'; pct = '상위 15% · 아주 빠른 반응속도!'; }
+            else if (avg <= 310) { tier = 'B'; pct = '상위 40% · 준수한 평균 이상!'; }
+
+            renderResult({
+              gameType: 'reaction',
+              scoreText: `${avg}ms`,
+              bestText: `${store.bestReaction}ms`,
+              isNewRecord: isNew,
+              tier,
+              percentile: pct,
+              pointsEarned: earned,
+              dailyJustCleared,
+              shareText: `⚡ GAMELUCKY7 반응속도 평균 ${avg}ms (티어 ${tier}) 달성!\n너는 몇 ms 나와? 👉 https://gamelucky7.com`
+            });
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       6. GAME 2: 10초 순발력 암산
+       ============================================================ */
+    function initMathGame() {
+      document.getElementById('gameTopTitle').textContent = '🧠 10초 순발력 암산';
+      document.getElementById('gameTopStat').textContent = '0점';
+
+      let score = 0;
+      let timeLeft = 10.0;
+      let correctVal = 0;
+      let started = false;
+      let locked = false;
+
+      const stage = document.getElementById('stageCard');
+      stage.innerHTML = `
+        <div class="timer-track"><div id="mathTimerFill" class="timer-fill"></div></div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-muted);" id="mathTimerText">남은 시간 10.0초</div>
+        <div class="math-equation" id="mathEq">준비!</div>
+        <div class="math-choices">
+          <button class="choice-btn" id="mathBtn0">-</button>
+          <button class="choice-btn" id="mathBtn1">-</button>
+        </div>
+      `;
+
+      const fill = document.getElementById('mathTimerFill');
+      const timerText = document.getElementById('mathTimerText');
+      const eqEl = document.getElementById('mathEq');
+      const btn0 = document.getElementById('mathBtn0');
+      const btn1 = document.getElementById('mathBtn1');
+
+      function nextQuestion() {
+        const ops = score < 5 ? ['+', '-'] : ['+', '-', '×'];
+        const op = ops[Math.floor(Math.random() * ops.length)];
+        let a, b;
+        if (op === '×') {
+          a = Math.floor(Math.random() * 8) + 2;
+          b = Math.floor(Math.random() * 8) + 2;
+          correctVal = a * b;
+        } else if (op === '+') {
+          a = Math.floor(Math.random() * 18) + 3;
+          b = Math.floor(Math.random() * 18) + 3;
+          correctVal = a + b;
+        } else {
+          a = Math.floor(Math.random() * 20) + 10;
+          b = Math.floor(Math.random() * 9) + 2;
+          correctVal = a - b;
+        }
+
+        const offset = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1);
+        const wrongVal = correctVal + offset;
+        const leftIsCorrect = Math.random() < 0.5;
+
+        eqEl.textContent = `${a} ${op} ${b}`;
+        btn0.textContent = leftIsCorrect ? correctVal : wrongVal;
+        btn1.textContent = leftIsCorrect ? wrongVal : correctVal;
+        btn0.className = 'choice-btn';
+        btn1.className = 'choice-btn';
+      }
+
+      function finishMath() {
+        const isNew = score > store.bestMath;
+        if (isNew) store.bestMath = score;
+        const earned = Math.max(10, score * 3);
+        store.points += earned;
+        saveStore();
+
+        let tier = 'C', pct = '상위 70% · 워밍업 완료!';
+        if (score >= 25) { tier = 'S+'; pct = '상위 1% · 인간 계산기 등극!'; }
+        else if (score >= 18) { tier = 'S'; pct = '상위 5% · 엄청난 암산 속도!'; }
+        else if (score >= 12) { tier = 'A'; pct = '상위 18% · 꽤 빠른 순발력!'; }
+        else if (score >= 7) { tier = 'B'; pct = '상위 45% · 평균 이상입니다!'; }
+
+        renderResult({
+          gameType: 'math',
+          scoreText: `${score}점`,
+          bestText: `${store.bestMath}점`,
+          isNewRecord: isNew,
+          tier,
+          percentile: pct,
+          pointsEarned: earned,
+          dailyJustCleared: false,
+          shareText: `🧠 GAMELUCKY7 10초 순발력 암산 ${score}점 (티어 ${tier})!\n내 기록 깰 수 있어? 👉 https://gamelucky7.com`
+        });
+      }
+
+      function startTimer() {
+        started = true;
+        const iv = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          timerText.textContent = `남은 시간 ${timeLeft.toFixed(1)}초`;
+          fill.style.width = `${(timeLeft / 10) * 100}%`;
+          fill.style.backgroundColor = timeLeft <= 3 ? 'var(--danger)' : 'var(--accent)';
+          if (timeLeft <= 0) finishMath();
+        }, 100);
+        activeIntervals.push(iv);
+      }
+
+      function handleChoice(btn) {
+        if (locked) return;
+        if (!started) startTimer();
+        const picked = parseInt(btn.textContent, 10);
+        if (picked === correctVal) {
+          score++;
+          timeLeft = Math.min(10.0, timeLeft + 0.8);
+          document.getElementById('gameTopStat').textContent = `${score}점`;
+          btn.classList.add('correct');
+        } else {
+          timeLeft = Math.max(0.2, timeLeft - 1.5);
+          btn.classList.add('wrong');
+        }
+        locked = true;
+        const tid = setTimeout(() => {
+          locked = false;
+          if (timeLeft > 0) nextQuestion();
+        }, 120);
+        activeTimers.push(tid);
+      }
+
+      btn0.addEventListener('click', () => handleChoice(btn0));
+      btn1.addEventListener('click', () => handleChoice(btn1));
+      nextQuestion();
+    }
+
+    /* ============================================================
+       7. GAME 3: 순간 기억력 (Memory Flash)
+       ============================================================ */
+    function initMemoryGame() {
+      document.getElementById('gameTopTitle').textContent = '🔢 순간 기억력';
+      let digits = 4;
+      let targetStr = '';
+      let userStr = '';
+      let canInput = false;
+
+      const stage = document.getElementById('stageCard');
+      stage.innerHTML = `
+        <div class="timer-track"><div id="memBar" class="timer-fill"></div></div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-muted);" id="memPrompt">숫자를 기억하세요!</div>
+        <div class="memory-display" id="memDisplay">----</div>
+        <div class="memory-input-box" id="memInput"></div>
+        <div class="keypad" id="memKeypad">
+          ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="key-btn" data-k="${n}">${n}</button>`).join('')}
+          <button class="key-btn action" data-k="clear">초기화</button>
+          <button class="key-btn" data-k="0">0</button>
+          <button class="key-btn action" data-k="back">⌫</button>
+        </div>
+      `;
+
+      const bar = document.getElementById('memBar');
+      const prompt = document.getElementById('memPrompt');
+      const display = document.getElementById('memDisplay');
+      const inputBox = document.getElementById('memInput');
+
+      function startLevel() {
+        canInput = false;
+        userStr = '';
+        inputBox.textContent = '';
+        document.getElementById('gameTopStat').textContent = `${digits}자리 도전`;
+
+        targetStr = Array.from({ length: digits }, () => Math.floor(Math.random() * 10)).join('');
+        display.textContent = targetStr;
+        display.style.opacity = '1';
+        prompt.textContent = `${digits}자리 숫자를 기억하세요 (1.5초)`;
+
+        bar.style.transition = 'none';
+        bar.style.width = '100%';
+        void bar.offsetWidth;
+        bar.style.transition = 'width 1500ms linear';
+        bar.style.width = '0%';
+
+        const tid = setTimeout(() => {
+          display.textContent = '•'.repeat(digits);
+          display.style.opacity = '0.35';
+          prompt.textContent = '방금 본 숫자를 입력하세요!';
+          canInput = true;
+        }, 1500);
+        activeTimers.push(tid);
+      }
+
+      function finishMemory(clearedDigits) {
+        const isNew = clearedDigits > store.bestMemory;
+        if (isNew) store.bestMemory = clearedDigits;
+        const earned = Math.max(15, clearedDigits * 6);
+        store.points += earned;
+        saveStore();
+
+        let tier = 'C', pct = '상위 75% · 다음엔 더 기억할 수 있어요!';
+        if (clearedDigits >= 9) { tier = 'S+'; pct = '상위 1% · 천재적인 순간 기억력!'; }
+        else if (clearedDigits >= 7) { tier = 'S'; pct = '상위 6% · 뇌가 아주 맑으시네요!'; }
+        else if (clearedDigits >= 6) { tier = 'A'; pct = '상위 20% · 탄탄한 단기 기억력!'; }
+        else if (clearedDigits >= 4) { tier = 'B'; pct = '상위 45% · 안정적인 평균 기록!'; }
+
+        renderResult({
+          gameType: 'memory',
+          scoreText: `${clearedDigits}자리 성공`,
+          bestText: `${store.bestMemory}자리`,
+          isNewRecord: isNew,
+          tier,
+          percentile: pct,
+          pointsEarned: earned,
+          dailyJustCleared: false,
+          shareText: `🔢 GAMELUCKY7 순간 기억력 ${clearedDigits}자리 성공 (티어 ${tier})!\n몇 자리까지 외울 수 있어? 👉 https://gamelucky7.com`
+        });
+      }
+
+      document.getElementById('memKeypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn || !canInput) return;
+        const k = btn.dataset.k;
+
+        if (k === 'clear') {
+          userStr = '';
+        } else if (k === 'back') {
+          userStr = userStr.slice(0, -1);
+        } else if (userStr.length < digits) {
+          userStr += k;
+        }
+        inputBox.textContent = userStr;
+
+        if (userStr.length === digits) {
+          canInput = false;
+          if (userStr === targetStr) {
+            prompt.textContent = '정답! 다음 단계로 이동합니다 🎉';
+            digits++;
+            const tid = setTimeout(startLevel, 550);
+            activeTimers.push(tid);
+          } else {
+            prompt.textContent = `아쉽네요! 정답은 ${targetStr}`;
+            const cleared = digits - 1 >= 4 ? digits - 1 : 0;
+            const tid = setTimeout(() => finishMemory(cleared), 700);
+            activeTimers.push(tid);
+          }
+        }
+      });
+
+      startLevel();
+    }
+
+    /* ============================================================
+       8. Info Modals (About / Privacy Policy for AdSense Readiness)
+       ============================================================ */
+    function openInfoModal(type) {
+      const title = document.getElementById('infoModalTitle');
+      const body = document.getElementById('infoModalBody');
+      if (type === 'about') {
+        title.textContent = 'GAMELUCKY7 소개';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;"><strong>GAMELUCKY7</strong>은 별도의 앱 설치나 회원가입 없이, 잠깐의 대기 시간에 10초~1분 만에 가볍게 즐길 수 있는 웹 기반 미니게임 플랫폼입니다.</p>
+          <p>반응속도, 순발력 암산, 순간 기억력 등 직관적인 게임과 하위 브랜드 <strong>1초 결정(decide.gamelucky7.com)</strong>을 통해 일상 속 짧은 휴식을 더 즐겁게 만듭니다.</p>
+        `;
+      } else {
+        title.textContent = '개인정보처리방침';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;">GAMELUCKY7은 이용자의 별도 회원가입이나 민감한 개인정보를 수집하지 않습니다.</p>
+          <p style="margin-bottom:10px;">게임 최고 기록, 포인트, 다크모드 설정은 오직 이용자 본인의 브라우저(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+          <p>서비스 개선 및 광고 제공을 위해 Google Analytics 또는 Google AdSense의 쿠키가 사용될 수 있으며, 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할 수 있습니다.</p>
+        `;
+      }
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    /* ============================================================
+       9. Init
+       ============================================================ */
+    (function init() {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('gamelucky7_theme'); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      loadStore();
+    })();
+  </script>
+</body>
+</html>
